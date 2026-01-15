@@ -9,6 +9,12 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+
         @keyframes fade-in {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -19,7 +25,8 @@
         .animate-fade-in-up {
             animation: fade-in 0.6s ease-out forwards;
         }
-        /* Custom scrollbar for better look */
+        
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -33,38 +40,46 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8; 
         }
-        /* Highlight Class for Altered Data */
+
+        /* Styles for Altered Data */
         .altered {
             color: #b91c1c; /* red-700 */
-            font-weight: 700;
+            font-weight: 800;
             background-color: #fef2f2; /* red-50 */
-            padding: 1px 4px;
+            padding: 2px 6px;
             border-radius: 4px;
             border-bottom: 2px solid #fecaca; /* red-200 */
-        }
-        h3 {
-            color: #1e40af; /* blue-800 */
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 0.25rem;
-        }
-        .text-content {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            text-align: justify;
-        }
-        @media (min-width: 768px) {
-            .text-content {
-                font-size: 1rem;
-            }
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
         }
 
-        /* --- PRINT STYLES --- */
+        h3 {
+            color: #1e40af; /* blue-800 */
+            font-weight: 800;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Improved Text Readability */
+        .text-content {
+            font-size: 1.15rem; /* Increased font size */
+            line-height: 1.7;
+            text-align: justify;
+            color: #374151; /* gray-700 */
+        }
+        
+        strong {
+            color: #111827; /* gray-900 */
+            font-weight: 700;
+        }
+
+        /* --- PRINT STYLES (Fixed) --- */
         @media print {
             @page {
                 size: landscape;
-                margin: 0;
+                margin: 0.5cm;
             }
             body { 
                 background-color: white !important;
@@ -80,40 +95,37 @@
             }
             #print-container { 
                 display: block !important; 
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
             }
             .print-slide {
                 page-break-after: always;
                 page-break-inside: avoid;
-                min-height: 100vh;
-                height: 100vh;
-                width: 100vw;
+                height: 95vh; /* Force full page height */
+                width: 100%;
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
-                align-items: center; /* Centrar contenido */
-                padding: 40px;
-                border: none;
-                background: white;
+                justify-content: center; /* Vertically center content */
+                align-items: center;
+                padding: 2rem;
+                border: 1px solid #ddd;
+                position: relative;
             }
-            /* Force Tailwind colors */
-            .bg-blue-900 { background-color: #1e3a8a !important; color: white !important; }
+            /* Reset Animations for Print */
+            .animate-fade-in, .animate-fade-in-up {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            /* Force visibility of backgrounds */
             .bg-blue-50 { background-color: #eff6ff !important; }
             .bg-red-50 { background-color: #fef2f2 !important; }
             .bg-yellow-50 { background-color: #fefce8 !important; }
             .bg-gray-50 { background-color: #f9fafb !important; }
-            .altered { border: 1px solid #fca5a5 !important; background-color: #fef2f2 !important; color: #b91c1c !important; }
+            .bg-blue-900 { background-color: #1e3a8a !important; color: white !important; }
             
-            /* Remove animations for print */
-            .animate-fade-in, .animate-fade-in-up {
-                animation: none !important;
-                transform: none !important;
-                opacity: 1 !important;
-            }
+            /* Hide scrollbars in print */
+            ::-webkit-scrollbar { display: none; }
         }
+        
         #print-container {
             display: none;
         }
@@ -122,53 +134,53 @@
 <body class="bg-gray-200 min-h-screen flex items-center justify-center p-4 font-sans text-gray-800">
 
     <!-- Container Principal de la App -->
-    <div id="app-container" class="w-full max-w-6xl bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col h-[90vh]">
+    <div id="app-container" class="w-full max-w-[90rem] bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col h-[90vh]">
         
         <!-- Header Strip -->
-        <div class="bg-blue-900 text-white p-4 flex justify-between items-center shrink-0 shadow-md z-10">
-            <div class="flex items-center gap-3">
-                <div class="bg-white/10 p-2 rounded-full">
-                    <i class="fa-solid fa-user-md text-xl"></i>
+        <div class="bg-blue-900 text-white p-5 flex justify-between items-center shrink-0 shadow-md z-10">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/10 p-3 rounded-full">
+                    <i class="fa-solid fa-user-md text-2xl"></i>
                 </div>
                 <div>
-                    <span class="font-bold tracking-wider block text-sm md:text-base">ESPOCH - MEDICINA</span>
-                    <span class="text-xs text-blue-200 uppercase hidden md:inline">Cátedra: Semiología II</span>
+                    <span class="font-bold tracking-wider block text-lg md:text-xl">ESPOCH - MEDICINA</span>
+                    <span class="text-sm text-blue-200 uppercase hidden md:inline tracking-widest">Cátedra: Semiología II</span>
                 </div>
             </div>
             
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-4">
                 <!-- Print/PDF Button -->
-                <button onclick="printPresentation()" class="bg-blue-800 hover:bg-blue-700 text-white px-3 py-1 rounded transition-colors shadow-sm flex items-center gap-2 text-sm font-semibold border border-blue-700" title="Descargar como PDF">
-                    <i class="fa-solid fa-file-pdf"></i> <span class="hidden sm:inline">PDF</span>
+                <button onclick="printPresentation()" class="bg-white text-blue-900 hover:bg-blue-50 px-4 py-2 rounded-lg transition-colors shadow-sm flex items-center gap-2 text-sm font-bold border border-transparent hover:border-blue-200" title="Imprimir o Guardar como PDF">
+                    <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">Guardar PDF</span>
                 </button>
                 
                 <!-- Counter -->
-                <div class="text-sm font-mono bg-blue-800 px-3 py-1 rounded-full border border-blue-700 shadow-inner" id="slide-counter">
+                <div class="text-base font-mono bg-blue-800 px-4 py-2 rounded-lg border border-blue-700 shadow-inner" id="slide-counter">
                     1 / 1
                 </div>
             </div>
         </div>
 
         <!-- Slide Content Area -->
-        <div id="slide-content" class="flex-grow p-6 md:p-10 overflow-y-auto bg-white relative">
+        <div id="slide-content" class="flex-grow p-8 md:p-12 overflow-y-auto bg-white relative flex flex-col justify-center">
             <!-- Content will be injected here by JavaScript -->
         </div>
 
         <!-- Controls Footer -->
-        <div class="bg-gray-50 p-4 border-t border-gray-200 flex justify-between items-center shrink-0">
-            <button onclick="prevSlide()" class="flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-300 rounded-lg hover:bg-blue-50 hover:text-blue-900 hover:border-blue-300 transition-all shadow-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base group">
+        <div class="bg-gray-50 p-5 border-t border-gray-200 flex justify-between items-center shrink-0">
+            <button onclick="prevSlide()" class="flex items-center gap-3 px-6 py-3 bg-white border border-gray-300 rounded-xl hover:bg-blue-50 hover:text-blue-900 hover:border-blue-300 transition-all shadow-sm font-bold focus:outline-none focus:ring-4 focus:ring-blue-100 text-base md:text-lg group">
                 <i class="fa-solid fa-chevron-left group-hover:-translate-x-1 transition-transform"></i> Anterior
             </button>
             
             <!-- Progress Bar Container -->
-            <div class="hidden md:flex flex-col items-center w-1/2">
-                <div class="w-full bg-gray-200 rounded-full h-1.5 mb-2">
-                    <div id="progress-bar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="hidden md:flex flex-col items-center w-2/3 max-w-2xl px-4">
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden">
+                    <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
-                <span id="slide-title-indicator" class="text-xs text-gray-500 font-medium truncate max-w-full">Inicio</span>
+                <span id="slide-title-indicator" class="text-sm text-gray-500 font-bold truncate max-w-full uppercase tracking-wide">Inicio</span>
             </div>
 
-            <button onclick="nextSlide()" class="flex items-center gap-2 px-5 py-2.5 bg-blue-900 text-white border border-blue-900 rounded-lg hover:bg-blue-800 hover:shadow-md transition-all shadow-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base group">
+            <button onclick="nextSlide()" class="flex items-center gap-3 px-6 py-3 bg-blue-900 text-white border border-blue-900 rounded-xl hover:bg-blue-800 hover:shadow-lg hover:-translate-y-0.5 transition-all shadow-md font-bold focus:outline-none focus:ring-4 focus:ring-blue-300 text-base md:text-lg group">
                 Siguiente <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
             </button>
         </div>
@@ -196,27 +208,27 @@
             {
                 title: "1. DATOS GENERALES",
                 content: `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-content">
-                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
-                            <ul class="space-y-4">
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Nombres y Apellidos:</span> <span class="font-bold text-gray-900">J.A.M.V.</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Sexo:</span> <span class="font-bold text-gray-900">Masculino</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Edad:</span> <span class="font-bold text-gray-900">28 años</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Fecha de nacimiento:</span> <span class="font-bold text-gray-900">15 de abril de 1997</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Raza:</span> <span class="font-bold text-gray-900">Mestizo</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Profesión u ocupación:</span> <span class="font-bold text-gray-900">Arquitecto</span></li>
-                                <li class="flex justify-between border-b border-blue-200 pb-1"><span>Estado civil:</span> <span class="font-bold text-gray-900">Soltero</span></li>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-content h-full items-center">
+                        <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 shadow-sm h-full flex flex-col justify-center">
+                            <ul class="space-y-5 text-lg">
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Nombres:</span> <span class="font-bold text-gray-900 text-right">J.A.M.V.</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Sexo:</span> <span class="font-bold text-gray-900 text-right">Masculino</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Edad:</span> <span class="font-bold text-gray-900 text-right">28 años</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Fecha Nac.:</span> <span class="font-bold text-gray-900 text-right">15/04/1997</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Raza:</span> <span class="font-bold text-gray-900 text-right">Mestizo</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Ocupación:</span> <span class="font-bold text-gray-900 text-right">Arquitecto</span></li>
+                                <li class="flex justify-between border-b border-blue-200 pb-2"><span>Estado civil:</span> <span class="font-bold text-gray-900 text-right">Soltero</span></li>
                             </ul>
                         </div>
-                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                            <ul class="space-y-4">
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Instrucción:</span> <span class="font-bold text-gray-900">Superior completa</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Religión:</span> <span class="font-bold text-gray-900">Católica</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Idioma:</span> <span class="font-bold text-gray-900">Español</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Lugar de nacimiento:</span> <span class="font-bold text-gray-900">Ambato</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Residencia actual:</span> <span class="font-bold text-gray-900">Riobamba</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Grupo sanguíneo:</span> <span class="font-bold text-gray-900">A Rh+</span></li>
-                                <li class="flex justify-between border-b border-gray-200 pb-1"><span>Lateralidad:</span> <span class="font-bold text-gray-900">Diestro</span></li>
+                        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col justify-center">
+                            <ul class="space-y-5 text-lg">
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Instrucción:</span> <span class="font-bold text-gray-900 text-right">Superior completa</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Religión:</span> <span class="font-bold text-gray-900 text-right">Católica</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Idioma:</span> <span class="font-bold text-gray-900 text-right">Español</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Lugar Nac.:</span> <span class="font-bold text-gray-900 text-right">Ambato</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Residencia:</span> <span class="font-bold text-gray-900 text-right">Riobamba</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Grupo Sang.:</span> <span class="font-bold text-gray-900 text-right">A Rh+</span></li>
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span>Lateralidad:</span> <span class="font-bold text-gray-900 text-right">Diestro</span></li>
                             </ul>
                         </div>
                     </div>
@@ -225,10 +237,10 @@
             {
                 title: "2. MOTIVO DE CONSULTA",
                 content: `
-                    <div class="flex flex-col items-center justify-center h-full min-h-[300px]">
-                        <div class="bg-white border-l-8 border-red-600 p-10 rounded-r-lg shadow-xl w-full max-w-4xl relative">
-                            <i class="fa-solid fa-quote-left text-red-100 text-6xl absolute top-4 left-4 -z-10"></i>
-                            <p class="text-3xl md:text-4xl font-serif font-medium text-gray-800 text-center leading-relaxed">
+                    <div class="flex flex-col items-center justify-center h-full w-full">
+                        <div class="bg-white border-l-[12px] border-red-600 p-12 rounded-r-2xl shadow-xl w-full max-w-5xl relative">
+                            <i class="fa-solid fa-quote-left text-red-100 text-8xl absolute top-4 left-6 -z-10"></i>
+                            <p class="text-4xl md:text-5xl font-serif font-medium text-gray-800 text-center leading-normal">
                                 "Pérdida del conocimiento y movimientos bruscos de todo el cuerpo".
                             </p>
                         </div>
@@ -238,24 +250,31 @@
             {
                 title: "3. HISTORIA DE LA ENFERMEDAD ACTUAL (1/2)",
                 content: `
-                    <div class="text-content space-y-6">
-                        <p class="p-6 bg-blue-50 rounded-lg border border-blue-100 text-justify leading-relaxed">
-                            Paciente masculino de 28 años de edad, sin antecedentes patológicos de importancia previos, es traído al servicio de emergencias por sus familiares presentando un cuadro clínico que inicia de forma bruscamente paroxística hace aproximadamente 45 minutos antes del ingreso, mientras se encontraba trabajando en su oficina frente al computador. Según la anamnesis indirecta recabada a través de testigos, instantes antes del evento el paciente manifestó una expresión de terror y emitió un grito gutural intenso (grito epiléptico), probablemente secundario a espasmo laríngeo, seguido inmediatamente de pérdida súbita de la conciencia con caída abrupta al suelo desde su propia altura sin mecanismos de defensa, adoptando una rigidez muscular generalizada en extensión (hipertonía tónica) de aproximadamente 20 segundos de duración, acompañada de cianosis peribucal y facial por apnea transitoria.
-                        </p>
+                    <div class="text-content space-y-8 flex flex-col justify-center h-full">
+                        <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 shadow-sm">
+                            <p class="text-xl leading-relaxed text-justify">
+                                Paciente masculino de 28 años de edad, sin antecedentes patológicos de importancia previos, es traído al servicio de emergencias por sus familiares presentando un cuadro clínico que inicia de forma bruscamente paroxística hace aproximadamente 45 minutos antes del ingreso, mientras se encontraba trabajando en su oficina frente al computador.
+                            </p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xl leading-relaxed text-justify">
+                                Según la anamnesis indirecta recabada a través de testigos, instantes antes del evento el paciente manifestó una expresión de terror y emitió un grito gutural intenso (grito epiléptico), probablemente secundario a espasmo laríngeo, seguido inmediatamente de pérdida súbita de la conciencia con caída abrupta al suelo desde su propia altura sin mecanismos de defensa, adoptando una rigidez muscular generalizada en extensión (hipertonía tónica) de aproximadamente 20 segundos de duración, acompañada de cianosis peribucal y facial por apnea transitoria.
+                            </p>
+                        </div>
                     </div>
                 `
             },
             {
                 title: "3. HISTORIA DE LA ENFERMEDAD ACTUAL (2/2)",
                 content: `
-                    <div class="text-content space-y-6">
-                        <p class="text-justify leading-relaxed">
+                    <div class="text-content space-y-8 flex flex-col justify-center h-full">
+                        <p class="text-xl leading-relaxed text-justify">
                             Posteriormente, el cuadro evolucionó hacia el desarrollo de sacudidas musculares rítmicas, violentas, sincrónicas y simétricas en las cuatro extremidades (fase clónica), de gran amplitud, con una duración aproximada de 2 a 3 minutos, durante la cual se evidenciaron fenómenos vegetativos importantes como sialorrea abundante ("espuma por la boca"), mordedura traumática del borde lateral de la lengua y relajación del esfínter vesical (enuresis). Al ceder los movimientos clónicos, el paciente entró en una Fase Post-ictal caracterizada por inconsciencia profunda con respiración estertórea ruidosa, recuperando la conciencia parcialmente a los 15 minutos, mostrándose bradipsíquico, desorientado en tiempo y espacio, con amnesia anterógrada total del evento y refiriendo actualmente cefalea holocraneana pulsátil de intensidad 7/10 en escala de EVA junto con mialgias generalizadas severas.
                         </p>
                         
-                        <div class="bg-yellow-50 p-5 rounded-lg border-l-4 border-yellow-500 shadow-sm mt-4">
-                            <h4 class="font-bold text-yellow-900 flex items-center gap-2 mb-2"><i class="fa-solid fa-star"></i> Dato Relevante (Aura)</h4>
-                            <p class="text-gray-800">Como dato relevante al recuperar la conciencia, el paciente refiere que en los 3 días previos había experimentado episodios fugaces de una alucinación olfatoria desagradable ("olor a caucho quemado" - <span class="altered">Cacosmia</span>) acompañada de una extraña sensación de familiaridad (<span class="altered">Déjà vu</span>), a las cuales no dio importancia clínica.</p>
+                        <div class="bg-yellow-50 p-6 rounded-xl border-l-8 border-yellow-500 shadow-md">
+                            <h4 class="font-bold text-xl text-yellow-900 flex items-center gap-3 mb-2"><i class="fa-solid fa-star text-2xl"></i> DATO RELEVANTE (AURA)</h4>
+                            <p class="text-lg text-gray-800">Como dato relevante al recuperar la conciencia, el paciente refiere que en los 3 días previos había experimentado episodios fugaces de una alucinación olfatoria desagradable ("olor a caucho quemado" - <span class="altered text-xl">Cacosmia</span>) acompañada de una extraña sensación de familiaridad (<span class="altered text-xl">Déjà vu</span>), a las cuales no dio importancia clínica.</p>
                         </div>
                     </div>
                 `
@@ -263,59 +282,61 @@
             {
                 title: "4. ANTECEDENTES PATOLÓGICOS PERSONALES",
                 content: `
-                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 text-content">
-                         <ul class="space-y-4">
-                            <li class="border-b border-gray-100 pb-2">
-                                <span class="block font-bold text-blue-800 text-lg mb-1">Clínicos</span>
-                                Migraña episódica sin aura diagnosticada hace 5 años, tratada con AINEs a demanda. Niega HTA, DM2, asma.
-                            </li>
-                            <li class="border-b border-gray-100 pb-2">
-                                <span class="block font-bold text-blue-800 text-lg mb-1">Neurológicos</span>
-                                <span class="altered">Antecedente de Crisis Febriles Simples en la infancia (a los 3 años)</span>, episodio único asociado a infección respiratoria.
-                            </li>
-                            <li class="border-b border-gray-100 pb-2">
-                                <span class="block font-bold text-blue-800 text-lg mb-1">Quirúrgicos</span>
-                                Apendicectomía laparoscópica hace 5 años, sin complicaciones.
-                            </li>
-                            <li class="border-b border-gray-100 pb-2">
-                                <span class="block font-bold text-blue-800 text-lg mb-1">Traumáticos</span>
-                                <span class="altered">Traumatismo Craneoencefálico (TCE) leve por caída en bicicleta hace 10 años</span>, sin pérdida de conciencia documentada en ese momento.
-                            </li>
-                            <li class="pb-2">
-                                <span class="block font-bold text-blue-800 text-lg mb-1">Alergias</span>
-                                Niega alergias medicamentosas y alimentarias conocidas.
-                            </li>
-                         </ul>
+                    <div class="flex items-center justify-center h-full w-full">
+                        <div class="bg-white p-10 rounded-2xl shadow-lg border border-gray-200 text-content w-full">
+                             <ul class="space-y-6">
+                                <li class="border-b-2 border-gray-100 pb-4">
+                                    <span class="block font-bold text-blue-900 text-xl mb-2">Clínicos</span>
+                                    <span class="text-lg">Migraña episódica sin aura diagnosticada hace 5 años, tratada con AINEs a demanda. Niega HTA, DM2, asma.</span>
+                                </li>
+                                <li class="border-b-2 border-gray-100 pb-4">
+                                    <span class="block font-bold text-blue-900 text-xl mb-2">Neurológicos</span>
+                                    <span class="altered text-lg">Antecedente de Crisis Febriles Simples en la infancia (a los 3 años)</span>, <span class="text-lg">episodio único asociado a infección respiratoria.</span>
+                                </li>
+                                <li class="border-b-2 border-gray-100 pb-4">
+                                    <span class="block font-bold text-blue-900 text-xl mb-2">Quirúrgicos</span>
+                                    <span class="text-lg">Apendicectomía laparoscópica hace 5 años, sin complicaciones.</span>
+                                </li>
+                                <li class="border-b-2 border-gray-100 pb-4">
+                                    <span class="block font-bold text-blue-900 text-xl mb-2">Traumáticos</span>
+                                    <span class="altered text-lg">Traumatismo Craneoencefálico (TCE) leve por caída en bicicleta hace 10 años</span>, <span class="text-lg">sin pérdida de conciencia documentada en ese momento.</span>
+                                </li>
+                                <li class="pb-2">
+                                    <span class="block font-bold text-blue-900 text-xl mb-2">Alergias</span>
+                                    <span class="text-lg">Niega alergias medicamentosas y alimentarias conocidas.</span>
+                                </li>
+                             </ul>
+                        </div>
                     </div>
                 `
             },
             {
                 title: "4. ANTECEDENTES FAMILIARES Y HÁBITOS",
                 content: `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-content">
-                         <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-xl">Antecedentes Familiares</h3>
-                            <ul class="list-disc pl-5 space-y-2 mt-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-content h-full items-start">
+                         <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 h-full shadow-sm">
+                            <h3 class="text-2xl flex items-center gap-3"><i class="fa-solid fa-users"></i> Familiares</h3>
+                            <ul class="list-disc pl-6 space-y-4 mt-6 text-lg">
                                 <li><strong>Padre:</strong> Vivo, 60 años, HTA controlada.</li>
                                 <li><strong>Madre:</strong> Viva, 58 años, aparentemente sana.</li>
                                 <li><strong>Hermanos:</strong> Una hermana de 24 años, sana.</li>
-                                <li class="pt-2"><strong class="text-blue-900">Antecedentes de Epilepsia:</strong> <span class="altered">Tío paterno con diagnóstico de epilepsia en tratamiento farmacológico regular.</span></li>
+                                <li class="pt-4 border-t border-gray-300 mt-4"><strong class="text-blue-900 text-xl block mb-2">Antecedentes de Epilepsia:</strong> <span class="altered text-lg">Tío paterno con diagnóstico de epilepsia en tratamiento farmacológico regular.</span></li>
                             </ul>
                         </div>
-                        <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-xl">Hábitos</h3>
-                            <div class="space-y-4 mt-3">
+                        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200 h-full shadow-sm">
+                            <h3 class="text-2xl flex items-center gap-3"><i class="fa-solid fa-person-running"></i> Hábitos</h3>
+                            <div class="space-y-6 mt-6">
                                 <div>
-                                    <h4 class="font-bold text-gray-700">Fisiológicos:</h4>
-                                    <ul class="list-disc pl-5 text-sm md:text-base">
+                                    <h4 class="font-bold text-gray-800 text-xl mb-2">Fisiológicos:</h4>
+                                    <ul class="list-disc pl-6 text-lg space-y-2">
                                         <li><strong>Alimentación:</strong> Normocalórica, equilibrada.</li>
                                         <li><strong>Sueño:</strong> <span class="altered">Disomnio: Irregular, duerme 5-6 horas diarias por carga laboral. Insomnio de conciliación frecuente.</span></li>
                                         <li><strong>Micción/Defecación:</strong> Ritmo conservado.</li>
                                     </ul>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-gray-700">Tóxicos:</h4>
-                                    <ul class="list-disc pl-5 text-sm md:text-base">
+                                    <h4 class="font-bold text-gray-800 text-xl mb-2">Tóxicos:</h4>
+                                    <ul class="list-disc pl-6 text-lg space-y-2">
                                         <li><strong>Alcohol:</strong> Consumo social ocasional. <span class="altered">Embriaguez aguda reportada el fin de semana previo al evento (posible factor desencadenante por privación o exceso).</span></li>
                                         <li><strong>Tabaco:</strong> Fumador social ocasional.</li>
                                         <li><strong>Drogas:</strong> Niega consumo.</li>
@@ -329,42 +350,42 @@
             {
                 title: "5. EXAMEN FÍSICO GENERAL",
                 content: `
-                    <div class="space-y-6 text-content">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="bg-white p-5 rounded-lg border border-gray-200">
-                                <ul class="space-y-3">
-                                    <li><strong>Estado de Conciencia:</strong> Paciente despierto, responde al estímulo verbal, <span class="altered">tendencia a la somnolencia</span>, <span class="altered">bradipsíquico (lentitud en el procesamiento mental)</span>.</li>
-                                    <li><strong>Biotipo:</strong> Normolíneo.</li>
-                                    <li><strong>Facies:</strong> <span class="altered">Facies Post-ictal: Pálida, mirada perpleja, rasgos de agotamiento físico</span>, <span class="altered">lesiones costrosas hemáticas en comisura labial</span>.</li>
-                                    <li><strong>Actitud:</strong> Decúbito dorsal obligado, pasivo.</li>
-                                    <li><strong>Piel:</strong> Pálida, <span class="altered">diaforética (sudorosa)</span>, elástica.</li>
-                                    <li><strong>Faneras:</strong> Uñas con llenado capilar conservado.</li>
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                            <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col justify-center">
+                                <ul class="space-y-6 text-lg">
+                                    <li><strong class="text-blue-900 block mb-1">Estado de Conciencia:</strong> Paciente despierto, responde al estímulo verbal, <span class="altered">tendencia a la somnolencia</span>, <span class="altered">bradipsíquico (lentitud en el procesamiento mental)</span>.</li>
+                                    <li><strong class="text-blue-900 block mb-1">Biotipo:</strong> Normolíneo.</li>
+                                    <li><strong class="text-blue-900 block mb-1">Facies:</strong> <span class="altered">Facies Post-ictal: Pálida, mirada perpleja, rasgos de agotamiento físico</span>, <span class="altered">lesiones costrosas hemáticas en comisura labial</span>.</li>
+                                    <li><strong class="text-blue-900 block mb-1">Actitud:</strong> Decúbito dorsal obligado, pasivo.</li>
+                                    <li><strong class="text-blue-900 block mb-1">Piel:</strong> Pálida, <span class="altered">diaforética (sudorosa)</span>, elástica.</li>
+                                    <li><strong class="text-blue-900 block mb-1">Faneras:</strong> Uñas con llenado capilar conservado.</li>
                                 </ul>
                             </div>
-                            <div class="bg-blue-50 p-5 rounded-lg border border-blue-200 flex flex-col justify-center">
-                                <h4 class="font-bold text-center text-xl mb-6 text-blue-900">Signos Vitales</h4>
-                                <div class="grid grid-cols-2 gap-4 text-center">
-                                    <div class="bg-white p-4 rounded shadow-sm">
-                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-1">Presión Arterial</div>
-                                        <div class="font-bold text-xl">130/85 mmHg</div>
+                            <div class="bg-blue-50 p-8 rounded-2xl border border-blue-200 flex flex-col justify-center">
+                                <h4 class="font-bold text-center text-3xl mb-8 text-blue-900 border-b-2 border-blue-200 pb-4">Signos Vitales</h4>
+                                <div class="grid grid-cols-2 gap-6 text-center">
+                                    <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition-transform">
+                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-2 font-bold">Presión Arterial</div>
+                                        <div class="font-bold text-2xl text-gray-800">130/85 mmHg</div>
                                     </div>
-                                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-500 relative overflow-hidden">
-                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-1">Frecuencia Cardíaca</div>
-                                        <div class="font-bold text-xl text-red-600">102 lpm</div>
-                                        <div class="text-xs text-red-500 font-bold mt-1">Taquicardia sinusal reactiva</div>
+                                    <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-red-500 transform hover:scale-105 transition-transform">
+                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-2 font-bold">Frecuencia Cardíaca</div>
+                                        <div class="font-bold text-2xl text-red-600">102 lpm</div>
+                                        <div class="text-sm text-red-500 font-bold mt-2">Taquicardia sinusal reactiva</div>
                                     </div>
-                                    <div class="bg-white p-4 rounded shadow-sm border-l-4 border-red-500">
-                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-1">Frecuencia Respiratoria</div>
-                                        <div class="font-bold text-xl text-red-600">22 rpm</div>
-                                        <div class="text-xs text-red-500 font-bold mt-1">Taquipnea leve</div>
+                                    <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-red-500 transform hover:scale-105 transition-transform">
+                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-2 font-bold">Frecuencia Respiratoria</div>
+                                        <div class="font-bold text-2xl text-red-600">22 rpm</div>
+                                        <div class="text-sm text-red-500 font-bold mt-2">Taquipnea leve</div>
                                     </div>
-                                    <div class="bg-white p-4 rounded shadow-sm">
-                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-1">Temperatura</div>
-                                        <div class="font-bold text-xl">37.5 °C</div>
+                                    <div class="bg-white p-6 rounded-xl shadow-md transform hover:scale-105 transition-transform">
+                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-2 font-bold">Temperatura</div>
+                                        <div class="font-bold text-2xl text-gray-800">37.5 °C</div>
                                     </div>
-                                    <div class="bg-white p-4 rounded shadow-sm col-span-2 w-1/2 mx-auto">
-                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-1">Saturación O2</div>
-                                        <div class="font-bold text-xl">94% aire ambiente</div>
+                                    <div class="bg-white p-6 rounded-xl shadow-md col-span-2 w-3/4 mx-auto transform hover:scale-105 transition-transform">
+                                        <div class="text-sm text-gray-500 uppercase tracking-wide mb-2 font-bold">Saturación O2</div>
+                                        <div class="font-bold text-2xl text-gray-800">94% aire ambiente</div>
                                     </div>
                                 </div>
                             </div>
@@ -375,19 +396,23 @@
             {
                 title: "6. EXAMEN FÍSICO REGIONAL (Cabeza y Cuello)",
                 content: `
-                    <div class="space-y-6 text-content">
-                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                            <h3 class="text-xl mb-4">Cabeza</h3>
-                            <ul class="list-disc pl-5 space-y-2">
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-2xl mb-6 flex items-center gap-3"><i class="fa-solid fa-head-side-mask"></i> Cabeza</h3>
+                            <ul class="list-disc pl-6 space-y-4 text-lg">
                                 <li><strong>Inspección:</strong> Normocéfalo. No se observan heridas contusas en cuero cabelludo post-caída.</li>
-                                <li><strong>Cavidad Oral:</strong> <span class="altered">Lesión traumática (laceración) en borde lateral derecho de la lengua con estigmas de sangrado reciente (Signo de mordedura lingual lateral, altamente sugestivo de crisis epiléptica vs síncope).</span> <span class="altered">Restos hemáticos en dientes.</span> Mucosas húmedas.</li>
+                                <li><strong>Cavidad Oral:</strong> <br>
+                                    <span class="altered block mt-2 p-2 bg-red-50 border-l-4 border-red-400">Lesión traumática (laceración) en borde lateral derecho de la lengua con estigmas de sangrado reciente (Signo de mordedura lingual lateral, altamente sugestivo de crisis epiléptica vs síncope).</span>
+                                    <span class="altered block mt-2">Restos hemáticos en dientes.</span> 
+                                    <span class="block mt-2">Mucosas húmedas.</span>
+                                </li>
                             </ul>
                         </div>
-                        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                            <h3 class="text-xl mb-4">Cuello</h3>
-                            <ul class="list-disc pl-5 space-y-2">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-2xl mb-6 flex items-center gap-3"><i class="fa-solid fa-user-tie"></i> Cuello</h3>
+                            <ul class="list-disc pl-6 space-y-4 text-lg">
                                 <li><strong>Inspección:</strong> Cilíndrico. No ingurgitación yugular.</li>
-                                <li><strong>Palpación:</strong> No adenopatías. <span class="altered">Dolor a la palpación de músculos esternocleidomastoideos y trapecios (contractura post-convulsiva).</span> Tiroides grado 0.</li>
+                                <li><strong>Palpación:</strong> No adenopatías. <span class="altered block mt-2">Dolor a la palpación de músculos esternocleidomastoideos y trapecios (contractura post-convulsiva).</span> Tiroides grado 0.</li>
                             </ul>
                         </div>
                     </div>
@@ -396,25 +421,25 @@
             {
                 title: "6. EXAMEN FÍSICO REGIONAL (Tórax, Abdomen, Genito)",
                 content: `
-                    <div class="space-y-5 text-content">
-                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
-                            <h3 class="text-lg">Tórax</h3>
-                            <ul class="list-disc pl-5">
+                    <div class="space-y-6 text-content h-full flex flex-col justify-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-xl">Tórax</h3>
+                            <ul class="list-disc pl-6 text-lg space-y-2">
                                 <li><strong>Inspección:</strong> Simétrico. <span class="altered">Equimosis leve en región escapular derecha (trauma por caída).</span></li>
                                 <li><strong>Cardiopulmonar:</strong> Campos pulmonares ventilados, murmullo vesicular conservado. Ruidos cardiacos rítmicos, <span class="altered">taquicárdicos.</span></li>
                             </ul>
                         </div>
-                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
-                            <h3 class="text-lg">Abdomen</h3>
-                            <ul class="list-disc pl-5">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-xl">Abdomen</h3>
+                            <ul class="list-disc pl-6 text-lg space-y-2">
                                 <li><strong>Inspección:</strong> Plano.</li>
                                 <li><strong>Auscultación:</strong> RHA presentes.</li>
                                 <li><strong>Palpación:</strong> <span class="altered">Dolor difuso en pared abdominal (músculos rectos) a la palpación superficial por fatiga muscular (agujetas).</span> Sin visceromegalias.</li>
                             </ul>
                         </div>
-                        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
-                            <h3 class="text-lg">Genitourinario</h3>
-                            <ul class="list-disc pl-5">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-xl">Genitourinario</h3>
+                            <ul class="list-disc pl-6 text-lg space-y-2">
                                 <li><strong>Evidencia:</strong> <span class="altered">Ropa interior húmeda con olor a orina (Incontinencia urinaria por relajación de esfínteres durante fase clónica).</span></li>
                             </ul>
                         </div>
@@ -424,26 +449,26 @@
             {
                 title: "7. SISTEMA OSTEOMIOARTICULAR",
                 content: `
-                    <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200 text-content h-full">
-                        <ul class="space-y-6">
+                    <div class="bg-white p-10 rounded-2xl shadow-lg border border-gray-200 text-content h-full flex flex-col justify-center">
+                        <ul class="space-y-8 text-lg">
                             <li>
-                                <strong class="text-blue-900 block text-lg mb-2">Inspección:</strong>
+                                <strong class="text-blue-900 block text-2xl mb-3 border-b border-gray-100 pb-1">Inspección</strong>
                                 Masas musculares simétricas, eutróficas. Sin deformidades óseas evidentes.
                             </li>
                             <li>
-                                <strong class="text-blue-900 block text-lg mb-2">Palpación:</strong>
-                                <span class="altered">Dolor muscular difuso generalizado (mialgias) a la palpación profunda en grandes grupos musculares (cuádriceps, bíceps, paravertebrales) secundario a la actividad tónica intensa.</span>
+                                <strong class="text-blue-900 block text-2xl mb-3 border-b border-gray-100 pb-1">Palpación</strong>
+                                <span class="altered text-xl leading-relaxed">Dolor muscular difuso generalizado (mialgias) a la palpación profunda en grandes grupos musculares (cuádriceps, bíceps, paravertebrales) secundario a la actividad tónica intensa.</span>
                             </li>
                             <li>
-                                <strong class="text-blue-900 block text-lg mb-2">Movilidad:</strong>
-                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <strong class="text-blue-900 block text-2xl mb-3 border-b border-gray-100 pb-1">Movilidad</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-2">
                                     <li><strong>Activa:</strong> Conservada pero limitada levemente por el dolor muscular.</li>
                                     <li><strong>Pasiva:</strong> Rangos articulares completos.</li>
                                 </ul>
                             </li>
                             <li>
-                                <strong class="text-blue-900 block text-lg mb-2">Maniobras Específicas:</strong>
-                                <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <strong class="text-blue-900 block text-2xl mb-3 border-b border-gray-100 pb-1">Maniobras Específicas</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-2">
                                     <li><strong>Signo de la Tecla:</strong> Negativo (No luxación acromioclavicular por caída).</li>
                                     <li><strong>Cajón anterior/posterior:</strong> Negativos (Rodillas estables, descarta lesión ligamentaria por caída).</li>
                                 </ul>
@@ -455,23 +480,23 @@
             {
                 title: "7. RESPIRATORIO Y CARDIOVASCULAR",
                 content: `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-content h-full">
-                        <div class="bg-white p-6 rounded-lg border border-gray-200">
-                            <h3 class="text-xl mb-4 text-center">Sistema Respiratorio</h3>
-                            <ul class="space-y-3">
-                                <li><strong>Inspección:</strong> Tórax normodinámico, expansión simétrica. Frecuencia respiratoria levemente elevada (22 rpm).</li>
-                                <li><strong>Palpación:</strong> Vibraciones vocales: Conservadas y simétricas en bases y vértices. Amplexión y Amplexación: Conservadas.</li>
-                                <li><strong>Percusión:</strong> Claro pulmonar (sonoridad normal) en ambos campos pulmonares.</li>
-                                <li><strong>Auscultación:</strong> Murmullo vesicular conservado. No se auscultan sibilancias, roncus ni estertores.</li>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-content h-full">
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-md">
+                            <h3 class="text-2xl mb-6 text-center border-b-2 border-blue-100 pb-2">Sistema Respiratorio</h3>
+                            <ul class="space-y-5 text-lg">
+                                <li><strong class="text-blue-900 block mb-1">Inspección:</strong> Tórax normodinámico, expansión simétrica. Frecuencia respiratoria levemente elevada (22 rpm).</li>
+                                <li><strong class="text-blue-900 block mb-1">Palpación:</strong> Vibraciones vocales: Conservadas y simétricas en bases y vértices. Amplexión y Amplexación: Conservadas.</li>
+                                <li><strong class="text-blue-900 block mb-1">Percusión:</strong> Claro pulmonar (sonoridad normal) en ambos campos pulmonares.</li>
+                                <li><strong class="text-blue-900 block mb-1">Auscultación:</strong> Murmullo vesicular conservado. No se auscultan sibilancias, roncus ni estertores.</li>
                             </ul>
                         </div>
-                        <div class="bg-white p-6 rounded-lg border border-gray-200">
-                            <h3 class="text-xl mb-4 text-center">Sistema Cardiovascular</h3>
-                            <ul class="space-y-3">
-                                <li><strong>Inspección:</strong> No se observa choque de punta ni latidos paraesternales.</li>
-                                <li><strong>Palpación:</strong> Choque de punta palpable en 5to espacio intercostal izquierdo, línea medioclavicular, de intensidad y área normales. No frémitos.</li>
-                                <li><strong>Auscultación:</strong> Ruidos cardiacos rítmicos, <span class="altered">taquicárdicos (102 lpm)</span>, de buen tono. No se auscultan soplos, R3 ni R4.</li>
-                                <li><strong>Sistema Vascular Periférico:</strong> Pulsos radiales, pedios y tibiales posteriores presentes, simétricos, sincrónicos con el latido cardiaco. Llenado capilar < 2 segundos.</li>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-md">
+                            <h3 class="text-2xl mb-6 text-center border-b-2 border-blue-100 pb-2">Sistema Cardiovascular</h3>
+                            <ul class="space-y-5 text-lg">
+                                <li><strong class="text-blue-900 block mb-1">Inspección:</strong> No se observa choque de punta ni latidos paraesternales.</li>
+                                <li><strong class="text-blue-900 block mb-1">Palpación:</strong> Choque de punta palpable en 5to espacio intercostal izquierdo, línea medioclavicular, de intensidad y área normales. No frémitos.</li>
+                                <li><strong class="text-blue-900 block mb-1">Auscultación:</strong> Ruidos cardiacos rítmicos, <span class="altered">taquicárdicos (102 lpm)</span>, de buen tono. No se auscultan soplos, R3 ni R4.</li>
+                                <li><strong class="text-blue-900 block mb-1">Sistema Vascular Periférico:</strong> Pulsos radiales, pedios y tibiales posteriores presentes, simétricos, sincrónicos con el latido cardiaco. Llenado capilar < 2 segundos.</li>
                             </ul>
                         </div>
                     </div>
@@ -480,31 +505,31 @@
             {
                 title: "7. DIGESTIVO, HEMOLINFOPOYÉTICO Y URINARIO",
                 content: `
-                    <div class="space-y-6 text-content">
-                         <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-lg">Sistema Digestivo</h3>
-                            <ul class="list-disc pl-5 space-y-1">
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                         <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                            <h3 class="text-2xl">Sistema Digestivo</h3>
+                            <ul class="list-disc pl-6 space-y-2 text-lg">
                                 <li><strong>Inspección:</strong> Abdomen plano, simétrico, participa en la respiración. Cicatriz umbilical central. Sin circulación colateral.</li>
                                 <li><strong>Auscultación:</strong> Ruidos hidroaéreos (RHA) presentes, normoactivos (8-12/min). No soplos aórticos ni renales.</li>
                                 <li><strong>Percusión:</strong> Timpanismo generalizado conservado. Matidez hepática presente en hipocondrio derecho (span hepático conservado). Espacio de Traube timpánico.</li>
                                 <li><strong>Palpación Superficial:</strong> Abdomen blando, depresible, temperatura conservada. <span class="altered">Hiperestesia cutánea leve y dolor muscular en pared abdominal (signo de "agujetas" abdominales).</span></li>
                                 <li><strong>Palpación Profunda:</strong> No se palpan masas ni visceromegalias. Borde hepático no palpable. Bazo no palpable.</li>
                             </ul>
-                            <div class="mt-3 bg-gray-50 p-3 rounded">
+                            <div class="mt-4 bg-gray-100 p-4 rounded-lg text-base border-l-4 border-gray-400">
                                 <strong>Maniobras Específicas:</strong> Punto de McBurney (-), Signo de Murphy (-), Signo de Blumberg (-), Signo de la Ola Ascítica (-), Puntos Pancreáticos (-).
                             </div>
                          </div>
-                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                             <div class="bg-white p-5 rounded-lg border border-gray-200">
-                                <h3 class="text-lg">Hemolinfopoyético</h3>
-                                <ul class="list-disc pl-5">
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                             <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                                <h3 class="text-xl">Hemolinfopoyético</h3>
+                                <ul class="list-disc pl-6 text-lg space-y-2">
                                     <li><strong>Bazo:</strong> No palpable. Percusión negativa para esplenomegalia.</li>
                                     <li><strong>Ganglios:</strong> No se palpan adenopatías en cadenas cervicales, supraclaviculares, axilares, epitrocleares ni inguinales.</li>
                                 </ul>
                              </div>
-                             <div class="bg-white p-5 rounded-lg border border-gray-200">
-                                <h3 class="text-lg">Urinario</h3>
-                                <ul class="list-disc pl-5">
+                             <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                                <h3 class="text-xl">Urinario</h3>
+                                <ul class="list-disc pl-6 text-lg space-y-2">
                                     <li><strong>Inspección:</strong> Región lumbar sin alteraciones.</li>
                                     <li><strong>Palpación:</strong> Puntos ureterales sup/med (-). Peloteo renal (-). Montenegro (-). Israel (-).</li>
                                     <li><strong>Percusión:</strong> Puño Percusión Lumbar (Giordano) Negativa bilateral.</li>
@@ -517,34 +542,34 @@
             {
                 title: "SISTEMA NERVIOSO (Glasgow y Mental)",
                 content: `
-                     <div class="flex flex-col items-center justify-center h-full gap-8">
-                        <div class="w-full bg-blue-50 p-8 rounded-xl border border-blue-200 text-center relative overflow-hidden">
-                            <div class="absolute top-0 right-0 bg-blue-200 px-4 py-1 rounded-bl-lg text-blue-900 font-bold text-xs">ÉNFASIS</div>
-                            <h3 class="text-2xl font-bold text-blue-900 mb-4 border-none">Escala de Coma de Glasgow</h3>
-                            <div class="text-6xl font-extrabold text-blue-700 mb-4">14/15</div>
-                            <div class="flex justify-center gap-6 text-lg">
-                                <div class="bg-white px-4 py-2 rounded shadow-sm border border-red-200"><span class="font-bold text-gray-700">Ocular:</span> <span class="altered">4</span></div>
-                                <div class="bg-white px-4 py-2 rounded shadow-sm border border-red-200"><span class="font-bold text-gray-700">Verbal:</span> <span class="altered">4 [Confuso]</span></div>
-                                <div class="bg-white px-4 py-2 rounded shadow-sm border border-gray-200"><span class="font-bold text-gray-700">Motora:</span> 6</div>
+                     <div class="flex flex-col items-center justify-center h-full gap-12">
+                        <div class="w-full bg-blue-50 p-10 rounded-3xl border border-blue-200 text-center relative overflow-hidden shadow-md">
+                            <div class="absolute top-0 right-0 bg-blue-600 px-6 py-2 rounded-bl-2xl text-white font-bold tracking-wider">ÉNFASIS</div>
+                            <h3 class="text-3xl font-extrabold text-blue-900 mb-6 border-none">Escala de Coma de Glasgow</h3>
+                            <div class="text-8xl font-black text-blue-700 mb-8">14/15</div>
+                            <div class="flex justify-center gap-8 text-xl flex-wrap">
+                                <div class="bg-white px-6 py-4 rounded-xl shadow-md border-2 border-red-100"><span class="font-bold text-gray-600 block text-sm uppercase">Ocular</span> <span class="altered text-2xl">4</span></div>
+                                <div class="bg-white px-6 py-4 rounded-xl shadow-md border-2 border-red-100"><span class="font-bold text-gray-600 block text-sm uppercase">Verbal</span> <span class="altered text-2xl">4 [Confuso]</span></div>
+                                <div class="bg-white px-6 py-4 rounded-xl shadow-md border-2 border-gray-100"><span class="font-bold text-gray-600 block text-sm uppercase">Motora</span> <span class="font-bold text-gray-800 text-2xl">6</span></div>
                             </div>
                         </div>
 
-                        <div class="w-full bg-yellow-50 p-8 rounded-xl border border-yellow-200">
-                            <h3 class="text-2xl font-bold text-yellow-900 mb-6 text-center border-none">Estado Mental</h3>
-                            <ul class="space-y-4 text-lg">
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-clock text-yellow-600 mt-1"></i>
+                        <div class="w-full bg-yellow-50 p-10 rounded-3xl border border-yellow-200 shadow-md">
+                            <h3 class="text-3xl font-extrabold text-yellow-900 mb-8 text-center border-none flex items-center justify-center gap-4"><i class="fa-solid fa-brain"></i> Estado Mental</h3>
+                            <ul class="space-y-6 text-xl max-w-4xl mx-auto">
+                                <li class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-yellow-100">
+                                    <i class="fa-solid fa-clock text-yellow-600 text-2xl"></i>
                                     <div>
                                         <span class="altered">Desorientación parcial en tiempo (no recuerda la fecha exacta)</span>.
                                     </div>
                                 </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-location-dot text-green-600 mt-1"></i>
-                                    <div>Orientado en espacio y persona.</div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-brain text-yellow-600 mt-1"></i>
+                                <li class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-yellow-100">
+                                    <i class="fa-solid fa-circle-question text-yellow-600 text-2xl"></i>
                                     <div><span class="altered">Amnesia lacunar del evento</span>.</div>
+                                </li>
+                                <li class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-green-100">
+                                    <i class="fa-solid fa-check text-green-600 text-2xl"></i>
+                                    <div>Orientado en espacio y persona.</div>
                                 </li>
                             </ul>
                         </div>
@@ -554,22 +579,22 @@
             {
                 title: "SISTEMA NERVIOSO: Pares Craneales (A)",
                 content: `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-content">
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">I (Olfatorio)</strong>
-                            No explorado con sustancias, pero interrogatorio <span class="altered">Positivo para Cacosmia (Aura olfatoria)</span>.
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-content h-full items-center">
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">I (Olfatorio)</strong>
+                            <p class="text-lg">No explorado con sustancias, pero interrogatorio <span class="altered block mt-2 text-center p-2 bg-red-50 rounded">Positivo para Cacosmia (Aura olfatoria)</span>.</p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">II (Óptico)</strong>
-                            Agudeza visual: Conservada. Campimetría por confrontación: Negativa para hemianopsias. Fondo de ojo: Papila de bordes netos, excavación fisiológica. (Negativo para edema de papila/HTE).
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">II (Óptico)</strong>
+                            <p class="text-lg">Agudeza visual: Conservada. Campimetría por confrontación: Negativa para hemianopsias. Fondo de ojo: Papila de bordes netos, excavación fisiológica. (Negativo para edema de papila/HTE).</p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">III, IV, VI (Oculomotores)</strong>
-                            Movimientos oculares: Conservados, sin paresias. Pupilas: Isocóricas, normorreactivas a la luz y acomodación. Nistagmo: Negativo.
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">III, IV, VI (Oculomotores)</strong>
+                            <p class="text-lg">Movimientos oculares: Conservados, sin paresias. Pupilas: Isocóricas, normorreactivas a la luz y acomodación. Nistagmo: Negativo.</p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">V (Trigémino)</strong>
-                            Reflejo corneano presente bilateral (Vía aferente V, eferente VII). Sensibilidad facial conservada.
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">V (Trigémino)</strong>
+                            <p class="text-lg">Reflejo corneano presente bilateral (Vía aferente V, eferente VII). Sensibilidad facial conservada.</p>
                         </div>
                     </div>
                 `
@@ -577,22 +602,22 @@
              {
                 title: "SISTEMA NERVIOSO: Pares Craneales (B)",
                 content: `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-content">
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">VII (Facial)</strong>
-                            Maniobra de mostrar dientes/cerrar ojos: Simetría conservada. No hay desviación de comisura labial.
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-content h-full items-center">
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">VII (Facial)</strong>
+                            <p class="text-lg">Maniobra de mostrar dientes/cerrar ojos: Simetría conservada. No hay desviación de comisura labial.</p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">IX, X (Glosofaríngeo/Vago)</strong>
-                            Reflejo nauseoso presente. <span class="altered">Disartria leve secundaria a dolor e inflamación lingual, no por paresia central.</span>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">IX, X (Glosofaríngeo/Vago)</strong>
+                            <p class="text-lg">Reflejo nauseoso presente. <span class="altered block mt-2">Disartria leve secundaria a dolor e inflamación lingual, no por paresia central.</span></p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">XI (Espinal)</strong>
-                            Fuerza de trapecios conservada.
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">XI (Espinal)</strong>
+                            <p class="text-lg">Fuerza de trapecios conservada.</p>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <strong class="text-blue-900 block text-lg mb-1">XII (Hipogloso)</strong>
-                            Maniobra de protrusión lingual: Central, sin desviaciones. <span class="altered">Dolor y limitación funcional leve por laceración.</span>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm h-full flex flex-col">
+                            <strong class="text-blue-900 block text-2xl mb-4 border-b pb-2">XII (Hipogloso)</strong>
+                            <p class="text-lg">Maniobra de protrusión lingual: Central, sin desviaciones. <span class="altered block mt-2">Dolor y limitación funcional leve por laceración.</span></p>
                         </div>
                     </div>
                 `
@@ -600,31 +625,31 @@
             {
                 title: "MOTILIDAD, FUERZA Y TAXIA",
                 content: `
-                    <div class="space-y-6 text-content">
-                         <div class="bg-white p-6 rounded-lg border border-gray-200">
-                            <h3 class="text-xl">B. Exploración de la Motilidad y Fuerza</h3>
-                            <ul class="space-y-3 mt-3">
-                                <li><strong>Tono Muscular:</strong> <span class="altered">Hipertonía leve generalizada residual (rigidez post-ejercicio intenso).</span> No signo de Rueda Dentada (Negativo). No signo de Navaja (Negativo).</li>
-                                <li><strong>Fuerza Muscular (Escala Daniels 0-5):</strong> Miembros Superiores: 5/5 bilateral. Miembros Inferiores: 5/5 bilateral.</li>
-                                <li><strong>Maniobras Deficitarias (Paresias):</strong>
-                                    <ul class="list-disc pl-5 mt-1">
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                         <div class="bg-white p-10 rounded-2xl border border-gray-200 shadow-md">
+                            <h3 class="text-3xl mb-6">B. Exploración de la Motilidad y Fuerza</h3>
+                            <ul class="space-y-4 mt-4 text-lg">
+                                <li><strong class="text-blue-900 text-xl">Tono Muscular:</strong> <span class="altered">Hipertonía leve generalizada residual (rigidez post-ejercicio intenso).</span> No signo de Rueda Dentada (Negativo). No signo de Navaja (Negativo).</li>
+                                <li><strong class="text-blue-900 text-xl">Fuerza Muscular (Escala Daniels 0-5):</strong> Miembros Superiores: 5/5 bilateral. Miembros Inferiores: 5/5 bilateral.</li>
+                                <li><strong class="text-blue-900 text-xl">Maniobras Deficitarias (Paresias):</strong>
+                                    <ul class="list-disc pl-8 mt-2 space-y-2">
                                         <li>Maniobra de Mingazzini (MMSS y MMII): Negativa (Mantiene la posición sin claudicar).</li>
                                         <li>Maniobra de Barré (Decúbito prono): Negativa (Mantiene flexión de piernas).</li>
                                     </ul>
                                 </li>
                             </ul>
                         </div>
-                        <div class="bg-white p-6 rounded-lg border border-gray-200">
-                            <h3 class="text-xl">C. Exploración de la Taxia (Coordinación)</h3>
-                            <ul class="space-y-3 mt-3">
-                                <li><strong>Taxia Dinámica:</strong>
-                                    <ul class="list-disc pl-5 mt-1">
+                        <div class="bg-white p-10 rounded-2xl border border-gray-200 shadow-md">
+                            <h3 class="text-3xl mb-6">C. Exploración de la Taxia (Coordinación)</h3>
+                            <ul class="space-y-4 mt-4 text-lg">
+                                <li><strong class="text-blue-900 text-xl">Taxia Dinámica:</strong>
+                                    <ul class="list-disc pl-8 mt-2 space-y-2">
                                         <li>Prueba Dedo-Nariz: Negativa (Eumetría conservada, sin temblor intencional).</li>
                                         <li>Prueba Talón-Rodilla: Negativa (Movimiento fluido y preciso).</li>
                                         <li>Prueba de Diadococinesia (Marionetas): Conservada.</li>
                                     </ul>
                                 </li>
-                                <li><strong>Taxia Estática:</strong> Signo de Romberg: Negativo (No hay oscilación ni caída al cerrar los ojos).</li>
+                                <li><strong class="text-blue-900 text-xl">Taxia Estática:</strong> Signo de Romberg: Negativo (No hay oscilación ni caída al cerrar los ojos).</li>
                             </ul>
                         </div>
                     </div>
@@ -633,13 +658,13 @@
             {
                 title: "SENSIBILIDAD, REFLEJOS Y MENÍNGEOS",
                 content: `
-                    <div class="space-y-5 text-content">
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-lg">D. Exploración de la Sensibilidad</h3>
-                            <ul class="list-disc pl-5">
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                            <h3 class="text-2xl">D. Exploración de la Sensibilidad</h3>
+                            <ul class="list-disc pl-8 space-y-2 text-lg">
                                 <li><strong>Superficial:</strong> Táctil (Algodón), Dolorosa (Pincho), Térmica: Conservadas.</li>
                                 <li><strong>Profunda (Cordones Posteriores):</strong>
-                                    <ul class="list-circle pl-5">
+                                    <ul class="list-circle pl-8 space-y-1">
                                         <li>Batiestesia (Posición articular): Conservada.</li>
                                         <li>Palestesia (Diapasón 128Hz): Conservada en maléolos y estiloides cubital.</li>
                                         <li>Estereognosia y Grafestesia: Conservadas.</li>
@@ -647,17 +672,17 @@
                                 </li>
                             </ul>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-lg">E. Exploración de Reflejos</h3>
-                            <ul class="list-disc pl-5">
-                                <li><strong>Osteotendinosos:</strong> Bicipital, Tricipital, Estilorradial, Aquiliano: ++/++++ (Normal). Rotuliano (L3-L4): <span class="altered">+++/++++ (Hiperreflexia leve transitoria post-ictal).</span></li>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                            <h3 class="text-2xl">E. Exploración de Reflejos</h3>
+                            <ul class="list-disc pl-8 space-y-2 text-lg">
+                                <li><strong>Osteotendinosos:</strong> Bicipital, Tricipital, Estilorradial, Aquiliano: ++/++++ (Normal). <br><span class="block mt-1">Rotuliano (L3-L4): <span class="altered">+++/++++ (Hiperreflexia leve transitoria post-ictal).</span></span></li>
                                 <li><strong>Cutáneos:</strong> Cutáneo-abdominales: Presentes. Plantar: Flexor bilateral.</li>
                                 <li><strong>Patológicos:</strong> Babinski: Negativo. Hoffman/Tromner: Negativos. Clonus: Negativo.</li>
                             </ul>
                         </div>
-                        <div class="bg-white p-5 rounded-lg border border-gray-200">
-                            <h3 class="text-lg">F. Signos Meníngeos</h3>
-                            <p>Rigidez de Nuca: Negativa. Signo de Kernig: Negativo. Signo de Brudzinski: Negativo.</p>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                            <h3 class="text-2xl">F. Signos Meníngeos</h3>
+                            <p class="text-lg">Rigidez de Nuca: Negativa. Signo de Kernig: Negativo. Signo de Brudzinski: Negativo.</p>
                         </div>
                     </div>
                 `
@@ -665,22 +690,20 @@
             {
                 title: "8. RESUMEN Y 9. DIAGNÓSTICO PRESUNTIVO",
                 content: `
-                    <div class="flex flex-col space-y-8 justify-center h-full">
-                        <div class="bg-yellow-50 border-l-8 border-yellow-400 p-8 rounded shadow-sm">
-                            <h2 class="text-2xl font-bold text-yellow-900 mb-4 uppercase tracking-wide border-b border-yellow-200 pb-2">8. Resumen Sindrómico</h2>
-                            <ul class="list-disc pl-6 text-xl font-medium text-gray-800 space-y-2">
+                    <div class="flex flex-col space-y-12 justify-center h-full max-w-5xl mx-auto w-full">
+                        <div class="bg-yellow-50 border-l-[16px] border-yellow-400 p-12 rounded-r-3xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                            <h2 class="text-3xl font-extrabold text-yellow-900 mb-6 uppercase tracking-widest border-b-2 border-yellow-200 pb-2">8. Resumen Sindrómico</h2>
+                            <ul class="list-disc pl-8 text-2xl font-bold text-gray-800 space-y-4">
                                 <li>SÍNDROME CONVULSIVO GENERALIZADO TÓNICO-CLÓNICO</li>
-                                <li>SÍNDROME DE DÉFICIT FOCAL (LOCALIZATORIO - LÓBULO TEMPORAL)</li>
-                                <li>SÍNDROME CONFUSIONAL AGUDO (POST-ICTAL)</li>
                             </ul>
                         </div>
 
-                        <div class="bg-blue-50 border-l-8 border-blue-600 p-8 rounded shadow-sm">
-                            <h2 class="text-2xl font-bold text-blue-900 mb-4 uppercase tracking-wide border-b border-blue-200 pb-2">9. Diagnóstico Presuntivo</h2>
-                            <p class="text-2xl font-bold text-gray-900 leading-relaxed">
+                        <div class="bg-blue-50 border-l-[16px] border-blue-600 p-12 rounded-r-3xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                            <h2 class="text-3xl font-extrabold text-blue-900 mb-6 uppercase tracking-widest border-b-2 border-blue-200 pb-2">9. Diagnóstico Presuntivo</h2>
+                            <p class="text-4xl font-black text-gray-900 leading-tight mb-4">
                             EPILEPSIA FOCAL SINTOMÁTICA
                             </p>
-                            <p class="text-xl text-gray-700 mt-2">
+                            <p class="text-2xl text-gray-700">
                             (Probable Epilepsia del Lóbulo Temporal Mesial) con evolución a Crisis Bilateral Tónico-Clónica.
                             </p>
                         </div>
@@ -690,14 +713,14 @@
             {
                 title: "10. DIAGNÓSTICO DIFERENCIAL (1/2)",
                 content: `
-                    <div class="text-content space-y-6">
-                        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <h4 class="font-bold text-xl text-gray-900 mb-2">Síncope Convulsivo</h4>
-                            <p>El síncope es una pérdida de conciencia por hipoperfusión cerebral que puede cursar con breves sacudidas mioclónicas. Se considera diagnóstico diferencial por la caída súbita; sin embargo, <strong class="text-blue-900">se descarta en este caso</strong> debido a que el síncope tiene una recuperación de conciencia casi inmediata (segundos) sin confusión prolongada, raramente causa mordedura lateral de la lengua (suele ser la punta) o incontinencia urinaria, y carece de los pródromos tipo "aura" (cacosmia/déjà vu) presentes en el paciente.</p>
+                    <div class="text-content space-y-8 flex flex-col justify-center h-full">
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-md">
+                            <h4 class="font-bold text-2xl text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> Síncope Convulsivo</h4>
+                            <p class="text-lg">El síncope es una pérdida de conciencia por hipoperfusión cerebral que puede cursar con breves sacudidas mioclónicas. Se considera diagnóstico diferencial por la caída súbita; sin embargo, <strong class="text-blue-900 bg-blue-50 px-2 rounded">se descarta en este caso</strong> debido a que el síncope tiene una recuperación de conciencia casi inmediata (segundos) sin confusión prolongada, raramente causa mordedura lateral de la lengua (suele ser la punta) o incontinencia urinaria, y carece de los pródromos tipo "aura" (cacosmia/déjà vu) presentes en el paciente.</p>
                         </div>
-                        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <h4 class="font-bold text-xl text-gray-900 mb-2">Crisis Psicógenas No Epilépticas (Pseudocrisis)</h4>
-                            <p>Son trastornos conversivos o disociativos que imitan una crisis epiléptica. Se considera porque el paciente es joven y podría estar sometido a estrés, pero <strong class="text-blue-900">se descarta</strong> debido a la semiología del evento: las crisis psicógenas suelen tener movimientos asincrónicos, ondulatorios pélvicos, ojos cerrados con resistencia a la apertura, y típicamente no presentan cianosis, lesiones traumáticas graves (mordedura de lengua lateral) ni cambios fisiológicos post-ictales marcados como la acidosis láctica o CPK elevada, hallazgos que sí tiene el paciente.</p>
+                        <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-md">
+                            <h4 class="font-bold text-2xl text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> Crisis Psicógenas No Epilépticas (Pseudocrisis)</h4>
+                            <p class="text-lg">Son trastornos conversivos o disociativos que imitan una crisis epiléptica. Se considera porque el paciente es joven y podría estar sometido a estrés, pero <strong class="text-blue-900 bg-blue-50 px-2 rounded">se descarta</strong> debido a la semiología del evento: las crisis psicógenas suelen tener movimientos asincrónicos, ondulatorios pélvicos, ojos cerrados con resistencia a la apertura, y típicamente no presentan cianosis, lesiones traumáticas graves (mordedura de lengua lateral) ni cambios fisiológicos post-ictales marcados como la acidosis láctica o CPK elevada, hallazgos que sí tiene el paciente.</p>
                         </div>
                     </div>
                 `
@@ -705,18 +728,18 @@
             {
                 title: "10. DIAGNÓSTICO DIFERENCIAL (2/2)",
                 content: `
-                    <div class="text-content space-y-6">
-                        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <h4 class="font-bold text-xl text-gray-900 mb-2">Trastornos Metabólicos (Hipoglucemia Severa)</h4>
-                            <p>La neuroglucopenia aguda puede provocar convulsiones tónico-clónicas y coma. Se considera como diferencial obligatorio en todo paciente con alteración de conciencia. Sin embargo, <strong class="text-blue-900">se descarta rápidamente</strong> tras la realización de la glucemia capilar (98 mg/dL) que se encuentra en rangos normales, además de que el paciente no es diabético en tratamiento ni tiene antecedentes de ayuno prolongado que justifiquen una hipoglucemia.</p>
+                    <div class="text-content space-y-6 flex flex-col justify-center h-full">
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md">
+                            <h4 class="font-bold text-xl text-gray-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> Trastornos Metabólicos (Hipoglucemia Severa)</h4>
+                            <p class="text-lg">La neuroglucopenia aguda puede provocar convulsiones tónico-clónicas y coma. Se considera como diferencial obligatorio en todo paciente con alteración de conciencia. Sin embargo, <strong class="text-blue-900 bg-blue-50 px-2 rounded">se descarta rápidamente</strong> tras la realización de la glucemia capilar (98 mg/dL) que se encuentra en rangos normales, además de que el paciente no es diabético en tratamiento ni tiene antecedentes de ayuno prolongado que justifiquen una hipoglucemia.</p>
                         </div>
-                        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <h4 class="font-bold text-xl text-gray-900 mb-2">Accidente Isquémico Transitorio (AIT) / ACV</h4>
-                            <p>Podría considerarse por la aparición súbita de síntomas neurológicos. No obstante, los AIT se caracterizan primordialmente por síntomas deficitarios negativos (pérdida de función: paresia, anestesia, afasia) y no por síntomas irritativos positivos (convulsiones) como presentación inicial única. Además, la edad del paciente (28 años) sin factores de riesgo cardiovascular mayores y la ausencia de un déficit neurológico focal persistente tras el evento alejan esta posibilidad.</p>
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md">
+                            <h4 class="font-bold text-xl text-gray-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-xmark text-red-500"></i> Accidente Isquémico Transitorio (AIT) / ACV</h4>
+                            <p class="text-lg">Podría considerarse por la aparición súbita de síntomas neurológicos. No obstante, los AIT se caracterizan primordialmente por síntomas deficitarios negativos (pérdida de función: paresia, anestesia, afasia) y no por síntomas irritativos positivos (convulsiones) como presentación inicial única. Además, la edad del paciente (28 años) sin factores de riesgo cardiovascular mayores y la ausencia de un déficit neurológico focal persistente tras el evento alejan esta posibilidad.</p>
                         </div>
-                         <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                            <h4 class="font-bold text-xl text-gray-900 mb-2">Abstinencia Alcohólica / Intoxicación</h4>
-                            <p>Dado el antecedente de embriaguez el fin de semana previo, se debe considerar una crisis por supresión (abstinencia) o toxicidad directa. Sin embargo, las crisis por abstinencia suelen ocurrir entre 6 y 48 horas tras el cese del consumo y típicamente son generalizadas desde el inicio sin aura focal. En este caso, la presencia clara de un aura focal (cacosmia, déjà vu) indica una etiología estructural o funcional localizada en el lóbulo temporal, lo que hace que el alcohol sea probablemente un <strong class="text-blue-900">factor desencadenante ("gatillo")</strong> de una epilepsia de base, más que la causa etiológica única.</p>
+                         <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-md">
+                            <h4 class="font-bold text-xl text-gray-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> Abstinencia Alcohólica / Intoxicación</h4>
+                            <p class="text-lg">Dado el antecedente de embriaguez el fin de semana previo, se debe considerar una crisis por supresión (abstinencia) o toxicidad directa. Sin embargo, las crisis por abstinencia suelen ocurrir entre 6 y 48 horas tras el cese del consumo y típicamente son generalizadas desde el inicio sin aura focal. En este caso, la presencia clara de un aura focal (cacosmia, déjà vu) indica una etiología estructural o funcional localizada en el lóbulo temporal, lo que hace que el alcohol sea probablemente un <strong class="text-blue-900 bg-blue-50 px-2 rounded">factor desencadenante ("gatillo")</strong> de una epilepsia de base, más que la causa etiológica única.</p>
                         </div>
                     </div>
                 `
@@ -724,28 +747,28 @@
             {
                 title: "11. LABORATORIO CLÍNICO GENERAL",
                 content: `
-                    <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-gray-200">
-                    <table class="min-w-full text-sm text-left">
-                        <thead class="bg-blue-900 text-white uppercase font-bold text-xs">
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-md border border-gray-200 h-full flex flex-col justify-center">
+                    <table class="min-w-full text-base md:text-lg text-left">
+                        <thead class="bg-blue-900 text-white uppercase font-bold text-sm md:text-base">
                         <tr>
-                            <th class="px-6 py-4">Examen</th>
-                            <th class="px-6 py-4">Resultado</th>
-                            <th class="px-6 py-4">Valores Normales</th>
-                            <th class="px-6 py-4">Interpretación</th>
+                            <th class="px-6 py-5">Examen</th>
+                            <th class="px-6 py-5">Resultado</th>
+                            <th class="px-6 py-5">Valores Normales</th>
+                            <th class="px-6 py-5">Interpretación</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 text-gray-800">
-                        <tr class="bg-red-50"><td class="px-6 py-3 font-semibold">Leucocitos</td><td class="px-6 py-3 font-bold text-red-700"><span class="altered">12.500 /mm³</span></td><td class="px-6 py-3">4.500 - 10.000</td><td class="px-6 py-3 italic">Leucocitosis fisiológica reactiva post-crisis (desmargenación).</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Neutrófilos</td><td class="px-6 py-3">75%</td><td class="px-6 py-3">40 - 70%</td><td class="px-6 py-3">Leve neutrofilia.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Hemoglobina</td><td class="px-6 py-3">15.2 g/dL</td><td class="px-6 py-3">13 - 17</td><td class="px-6 py-3">Normal.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Plaquetas</td><td class="px-6 py-3">245.000 /mm³</td><td class="px-6 py-3">150.000 - 450.000</td><td class="px-6 py-3">Normal.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Glucosa</td><td class="px-6 py-3">98 mg/dL</td><td class="px-6 py-3">70 - 100</td><td class="px-6 py-3">Normal (Descarta hipoglucemia como causa).</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Urea</td><td class="px-6 py-3">28 mg/dL</td><td class="px-6 py-3">10 - 50</td><td class="px-6 py-3">Función renal conservada.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Creatinina</td><td class="px-6 py-3">0.9 mg/dL</td><td class="px-6 py-3">0.7 - 1.3</td><td class="px-6 py-3">Función renal conservada.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Sodio (Na)</td><td class="px-6 py-3">139 mEq/L</td><td class="px-6 py-3">135 - 145</td><td class="px-6 py-3">Normal (Descarta hiponatremia).</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Potasio (K)</td><td class="px-6 py-3">4.1 mEq/L</td><td class="px-6 py-3">3.5 - 5.0</td><td class="px-6 py-3">Normal.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Calcio (Ca)</td><td class="px-6 py-3">9.2 mg/dL</td><td class="px-6 py-3">8.5 - 10.5</td><td class="px-6 py-3">Normal (Descarta hipocalcemia).</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Magnesio (Mg)</td><td class="px-6 py-3">2.1 mg/dL</td><td class="px-6 py-3">1.7 - 2.2</td><td class="px-6 py-3">Normal (Descarta hipomagnesemia).</td></tr>
+                        <tr class="bg-red-50"><td class="px-6 py-4 font-bold">Leucocitos</td><td class="px-6 py-4 font-bold text-red-700"><span class="altered text-xl">12.500 /mm³</span></td><td class="px-6 py-4">4.500 - 10.000</td><td class="px-6 py-4 italic">Leucocitosis fisiológica reactiva post-crisis (desmargenación).</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Neutrófilos</td><td class="px-6 py-4">75%</td><td class="px-6 py-4">40 - 70%</td><td class="px-6 py-4">Leve neutrofilia.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Hemoglobina</td><td class="px-6 py-4">15.2 g/dL</td><td class="px-6 py-4">13 - 17</td><td class="px-6 py-4">Normal.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Plaquetas</td><td class="px-6 py-4">245.000 /mm³</td><td class="px-6 py-4">150.000 - 450.000</td><td class="px-6 py-4">Normal.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Glucosa</td><td class="px-6 py-4">98 mg/dL</td><td class="px-6 py-4">70 - 100</td><td class="px-6 py-4">Normal (Descarta hipoglucemia como causa).</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Urea</td><td class="px-6 py-4">28 mg/dL</td><td class="px-6 py-4">10 - 50</td><td class="px-6 py-4">Función renal conservada.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Creatinina</td><td class="px-6 py-4">0.9 mg/dL</td><td class="px-6 py-4">0.7 - 1.3</td><td class="px-6 py-4">Función renal conservada.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Sodio (Na)</td><td class="px-6 py-4">139 mEq/L</td><td class="px-6 py-4">135 - 145</td><td class="px-6 py-4">Normal (Descarta hiponatremia).</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Potasio (K)</td><td class="px-6 py-4">4.1 mEq/L</td><td class="px-6 py-4">3.5 - 5.0</td><td class="px-6 py-4">Normal.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Calcio (Ca)</td><td class="px-6 py-4">9.2 mg/dL</td><td class="px-6 py-4">8.5 - 10.5</td><td class="px-6 py-4">Normal (Descarta hipocalcemia).</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Magnesio (Mg)</td><td class="px-6 py-4">2.1 mg/dL</td><td class="px-6 py-4">1.7 - 2.2</td><td class="px-6 py-4">Normal (Descarta hipomagnesemia).</td></tr>
                         </tbody>
                     </table>
                     </div>
@@ -754,26 +777,26 @@
             {
                 title: "11. PERFIL HEPÁTICO, ENZIMÁTICO Y OTROS",
                 content: `
-                    <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-gray-200">
-                    <table class="min-w-full text-sm text-left">
-                        <thead class="bg-blue-900 text-white uppercase font-bold text-xs">
+                    <div class="overflow-x-auto bg-white rounded-2xl shadow-md border border-gray-200 h-full flex flex-col justify-center">
+                    <table class="min-w-full text-base md:text-lg text-left">
+                        <thead class="bg-blue-900 text-white uppercase font-bold text-sm md:text-base">
                         <tr>
-                            <th class="px-6 py-4">Examen</th>
-                            <th class="px-6 py-4">Resultado</th>
-                            <th class="px-6 py-4">Valores Normales</th>
-                            <th class="px-6 py-4">Interpretación</th>
+                            <th class="px-6 py-5">Examen</th>
+                            <th class="px-6 py-5">Resultado</th>
+                            <th class="px-6 py-5">Valores Normales</th>
+                            <th class="px-6 py-5">Interpretación</th>
                         </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 text-gray-800">
-                        <tr><td class="px-6 py-3 font-semibold">AST (TGO)</td><td class="px-6 py-3">35 U/L</td><td class="px-6 py-3">&lt; 40 U/L</td><td class="px-6 py-3">Normal.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">ALT (TGP)</td><td class="px-6 py-3">38 U/L</td><td class="px-6 py-3">&lt; 40 U/L</td><td class="px-6 py-3">Normal.</td></tr>
-                        <tr class="bg-yellow-50"><td class="px-6 py-3 font-semibold">GGT</td><td class="px-6 py-3 font-bold text-yellow-700"><span class="altered">65 U/L</span></td><td class="px-6 py-3">&lt; 60 U/L</td><td class="px-6 py-3">Levemente elevada (Sugerente de consumo de alcohol reciente, pero no daño severo).</td></tr>
-                        <tr class="bg-red-50"><td class="px-6 py-3 font-semibold">CPK Total</td><td class="px-6 py-3 font-bold text-red-700"><span class="altered">950 U/L</span></td><td class="px-6 py-3">30 - 170</td><td class="px-6 py-3">Elevada por rabdomiólisis leve secundaria a actividad muscular intensa de la crisis.</td></tr>
-                        <tr class="bg-red-50"><td class="px-6 py-3 font-semibold">Gasometría</td><td class="px-6 py-3 font-bold text-red-700">pH 7.32 / HCO3 18</td><td class="px-6 py-3">-</td><td class="px-6 py-3"><span class="altered">Acidosis metabólica leve transitoria por ácido láctico (post-esfuerzo muscular).</span></td></tr>
-                        <tr class="bg-red-50"><td class="px-6 py-3 font-semibold">Lactato</td><td class="px-6 py-3 font-bold text-red-700"><span class="altered">3.5 mmol/L</span></td><td class="px-6 py-3">&lt; 2.0 mmol/L</td><td class="px-6 py-3">Elevado (Secundario a hipoxia tisular transitoria y contracción muscular).</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Alcohol en Sangre</td><td class="px-6 py-3">Negativo</td><td class="px-6 py-3">0</td><td class="px-6 py-3">Descarta intoxicación aguda actual.</td></tr>
-                        <tr><td class="px-6 py-3 font-semibold">Screening Drogas</td><td class="px-6 py-3">Negativo</td><td class="px-6 py-3">Negativo</td><td class="px-6 py-3">Descarta consumo reciente.</td></tr>
-                        <tr class="bg-red-50"><td class="px-6 py-3 font-semibold">Prolactina Sérica</td><td class="px-6 py-3 font-bold text-red-700"><span class="altered">45 ng/mL</span></td><td class="px-6 py-3">&lt; 20 ng/mL</td><td class="px-6 py-3">Elevada (Tomada 20 min post-evento). Marcador muy específico que confirma crisis epiléptica verdadera vs psicógena.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">AST (TGO)</td><td class="px-6 py-4">35 U/L</td><td class="px-6 py-4">&lt; 40 U/L</td><td class="px-6 py-4">Normal.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">ALT (TGP)</td><td class="px-6 py-4">38 U/L</td><td class="px-6 py-4">&lt; 40 U/L</td><td class="px-6 py-4">Normal.</td></tr>
+                        <tr class="bg-yellow-50"><td class="px-6 py-4 font-bold">GGT</td><td class="px-6 py-4 font-bold text-yellow-700"><span class="altered text-xl">65 U/L</span></td><td class="px-6 py-4">&lt; 60 U/L</td><td class="px-6 py-4">Levemente elevada (Sugerente de consumo de alcohol reciente, pero no daño severo).</td></tr>
+                        <tr class="bg-red-50"><td class="px-6 py-4 font-bold">CPK Total</td><td class="px-6 py-4 font-bold text-red-700"><span class="altered text-xl">950 U/L</span></td><td class="px-6 py-4">30 - 170</td><td class="px-6 py-4">Elevada por rabdomiólisis leve secundaria a actividad muscular intensa de la crisis.</td></tr>
+                        <tr class="bg-red-50"><td class="px-6 py-4 font-bold">Gasometría</td><td class="px-6 py-4 font-bold text-red-700">pH 7.32 / HCO3 18</td><td class="px-6 py-4">-</td><td class="px-6 py-4"><span class="altered">Acidosis metabólica leve transitoria por ácido láctico (post-esfuerzo muscular).</span></td></tr>
+                        <tr class="bg-red-50"><td class="px-6 py-4 font-bold">Lactato</td><td class="px-6 py-4 font-bold text-red-700"><span class="altered text-xl">3.5 mmol/L</span></td><td class="px-6 py-4">&lt; 2.0 mmol/L</td><td class="px-6 py-4">Elevado (Secundario a hipoxia tisular transitoria y contracción muscular).</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Alcohol en Sangre</td><td class="px-6 py-4">Negativo</td><td class="px-6 py-4">0</td><td class="px-6 py-4">Descarta intoxicación aguda actual.</td></tr>
+                        <tr><td class="px-6 py-4 font-bold">Screening Drogas</td><td class="px-6 py-4">Negativo</td><td class="px-6 py-4">Negativo</td><td class="px-6 py-4">Descarta consumo reciente.</td></tr>
+                        <tr class="bg-red-50"><td class="px-6 py-4 font-bold">Prolactina Sérica</td><td class="px-6 py-4 font-bold text-red-700"><span class="altered text-xl">45 ng/mL</span></td><td class="px-6 py-4">&lt; 20 ng/mL</td><td class="px-6 py-4">Elevada (Tomada 20 min post-evento). Marcador muy específico que confirma crisis epiléptica verdadera vs psicógena.</td></tr>
                         </tbody>
                     </table>
                     </div>
@@ -782,31 +805,31 @@
             {
                 title: "11. ESTUDIOS DE IMAGEN Y NEUROFISIOLOGÍA",
                 content: `
-                    <div class="space-y-6 text-content">
-                        <div class="flex items-start gap-5 p-6 bg-gray-50 rounded-lg border border-gray-200">
-                            <div class="bg-gray-200 p-4 rounded-full shrink-0"><i class="fa-solid fa-brain text-gray-600 text-2xl"></i></div>
+                    <div class="space-y-8 text-content h-full flex flex-col justify-center">
+                        <div class="flex items-start gap-6 p-8 bg-gray-50 rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="bg-gray-200 p-5 rounded-full shrink-0"><i class="fa-solid fa-brain text-gray-600 text-3xl"></i></div>
                             <div>
-                                <h4 class="font-bold text-xl text-gray-800 mb-2">TAC de Cráneo Simple</h4>
-                                <p class="mb-2"><strong>Hallazgo:</strong> Hipodensidad mal definida en región temporal medial derecha. Sin hemorragia aguda. Sin efecto de masa.</p>
-                                <p class="text-sm bg-white p-2 rounded border border-gray-200 inline-block"><strong>Interpretación:</strong> Sugiere lesión antigua o estructural focal. Requiere RM.</p>
+                                <h4 class="font-bold text-2xl text-gray-800 mb-3">TAC de Cráneo Simple</h4>
+                                <p class="mb-3 text-lg"><strong>Hallazgo:</strong> Hipodensidad mal definida en región temporal medial derecha. Sin hemorragia aguda. Sin efecto de masa.</p>
+                                <p class="text-lg bg-white p-3 rounded-lg border border-gray-200 inline-block font-medium"><strong>Interpretación:</strong> Sugiere lesión antigua o estructural focal. Requiere RM.</p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-5 p-6 bg-red-50 rounded-lg border border-red-200 shadow-sm">
-                            <div class="bg-red-100 p-4 rounded-full shrink-0"><i class="fa-solid fa-layer-group text-red-600 text-2xl"></i></div>
+                        <div class="flex items-start gap-6 p-8 bg-red-50 rounded-2xl border border-red-200 shadow-sm">
+                            <div class="bg-red-100 p-5 rounded-full shrink-0"><i class="fa-solid fa-layer-group text-red-600 text-3xl"></i></div>
                             <div>
-                                <h4 class="font-bold text-xl text-red-900 mb-2">RMN de Encéfalo (Protocolo Epilepsia)</h4>
-                                <p class="mb-2"><strong>Hallazgo:</strong> <span class="altered">Asimetría hipocampal derecha con aumento de señal en T2 y FLAIR. Atrofia leve del hipocampo derecho.</span></p>
-                                <p class="text-sm bg-white p-2 rounded border border-red-100 text-red-800 italic inline-block"><strong>Interpretación:</strong> Compatible con Esclerosis Mesial Temporal Derecha (Causa estructural muy frecuente de epilepsia en adultos jóvenes).</p>
+                                <h4 class="font-bold text-2xl text-red-900 mb-3">RMN de Encéfalo (Protocolo Epilepsia)</h4>
+                                <p class="mb-3 text-lg"><strong>Hallazgo:</strong> <span class="altered">Asimetría hipocampal derecha con aumento de señal en T2 y FLAIR. Atrofia leve del hipocampo derecho.</span></p>
+                                <p class="text-lg bg-white p-3 rounded-lg border border-red-100 text-red-800 font-bold inline-block italic"><strong>Interpretación:</strong> Compatible con Esclerosis Mesial Temporal Derecha (Causa estructural muy frecuente de epilepsia en adultos jóvenes).</p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-5 p-6 bg-blue-50 rounded-lg border border-blue-200 shadow-sm">
-                            <div class="bg-blue-100 p-4 rounded-full shrink-0"><i class="fa-solid fa-wave-square text-blue-600 text-2xl"></i></div>
+                        <div class="flex items-start gap-6 p-8 bg-blue-50 rounded-2xl border border-blue-200 shadow-sm">
+                            <div class="bg-blue-100 p-5 rounded-full shrink-0"><i class="fa-solid fa-wave-square text-blue-600 text-3xl"></i></div>
                             <div>
-                                <h4 class="font-bold text-xl text-blue-900 mb-2">Electroencefalograma (EEG)</h4>
-                                <p class="mb-2"><strong>Hallazgo:</strong> Ritmo de fondo normal. Presencia de <span class="altered">ondas agudas y puntas interictales en región fronto-temporal derecha (T4-F8).</span></p>
-                                <p class="text-sm bg-white p-2 rounded border border-blue-100 text-blue-800 italic inline-block"><strong>Interpretación:</strong> Actividad epileptiforme focal en lóbulo temporal derecho.</p>
+                                <h4 class="font-bold text-2xl text-blue-900 mb-3">Electroencefalograma (EEG)</h4>
+                                <p class="mb-3 text-lg"><strong>Hallazgo:</strong> Ritmo de fondo normal. Presencia de <span class="altered">ondas agudas y puntas interictales en región fronto-temporal derecha (T4-F8).</span></p>
+                                <p class="text-lg bg-white p-3 rounded-lg border border-blue-100 text-blue-800 font-bold inline-block italic"><strong>Interpretación:</strong> Actividad epileptiforme focal en lóbulo temporal derecho.</p>
                             </div>
                         </div>
                     </div>
@@ -816,17 +839,17 @@
                 type: "final",
                 title: "12. DIAGNÓSTICO DEFINITIVO",
                 content: `
-                    <div class="flex flex-col items-center justify-center h-full text-center space-y-10 animate-fade-in-up">
-                        <div class="p-8 bg-blue-100 rounded-full shadow-inner ring-8 ring-blue-50">
-                            <i class="fa-solid fa-file-medical text-7xl text-blue-900"></i>
+                    <div class="flex flex-col items-center justify-center h-full text-center space-y-12 animate-fade-in-up">
+                        <div class="p-12 bg-blue-100 rounded-full shadow-inner ring-8 ring-blue-50">
+                            <i class="fa-solid fa-file-medical text-9xl text-blue-900"></i>
                         </div>
-                        <div class="w-full max-w-4xl bg-white border-t-8 border-blue-800 p-12 rounded-xl shadow-2xl">
-                            <h2 class="text-3xl md:text-5xl font-extrabold text-blue-900 mb-8 leading-tight">
+                        <div class="w-full max-w-5xl bg-white border-t-[12px] border-blue-800 p-16 rounded-3xl shadow-2xl">
+                            <h2 class="text-4xl md:text-6xl font-black text-blue-900 mb-10 leading-tight">
                             EPILEPSIA DEL LÓBULO TEMPORAL MESIAL DERECHA
                             </h2>
-                            <div class="h-1.5 w-32 bg-blue-200 mx-auto mb-8 rounded-full"></div>
-                            <h3 class="text-2xl md:text-3xl font-bold text-gray-700 mb-6 uppercase tracking-wide">Por Esclerosis del Hipocampo</h3>
-                            <p class="text-xl text-gray-600 italic font-medium">
+                            <div class="h-2 w-48 bg-blue-200 mx-auto mb-10 rounded-full"></div>
+                            <h3 class="text-3xl md:text-4xl font-extrabold text-gray-700 mb-8 uppercase tracking-wide">Por Esclerosis del Hipocampo</h3>
+                            <p class="text-2xl text-gray-600 italic font-medium">
                             Manifestada por Crisis Focales con Alteración de la Conciencia (Auras) y Generalización Secundaria Tónico-Clónica.
                             </p>
                         </div>
@@ -849,21 +872,21 @@
             
             if (slide.type === 'title') {
                 innerContent = `
-                    <div class="flex flex-col items-center justify-center h-full text-center space-y-8 animate-fade-in-up">
-                        <div class="mb-6 text-blue-800 bg-blue-50 p-6 rounded-full shadow-lg">
-                            <i class="fa-solid ${slide.icon} text-7xl"></i>
+                    <div class="flex flex-col items-center justify-center h-full text-center space-y-10 animate-fade-in-up">
+                        <div class="mb-8 text-blue-800 bg-blue-50 p-10 rounded-full shadow-lg">
+                            <i class="fa-solid ${slide.icon} text-8xl"></i>
                         </div>
-                        <h1 class="text-3xl md:text-5xl font-extrabold text-blue-900 mb-4 leading-tight">${slide.title}</h1>
-                        <h2 class="text-xl md:text-3xl font-bold text-gray-600 mb-8">${slide.subtitle}</h2>
-                        <div class="w-32 h-2 bg-blue-500 rounded-full my-6 mx-auto"></div>
-                        <div class="space-y-3 bg-gray-50 p-8 rounded-xl border border-gray-100 shadow-sm w-full max-w-2xl">
-                            ${slide.details.map(detail => `<p class="text-lg md:text-xl font-medium text-gray-700">${detail}</p>`).join('')}
+                        <h1 class="text-4xl md:text-6xl font-black text-blue-900 mb-6 leading-tight">${slide.title}</h1>
+                        <h2 class="text-2xl md:text-4xl font-bold text-gray-600 mb-10 tracking-wider">${slide.subtitle}</h2>
+                        <div class="w-48 h-3 bg-blue-500 rounded-full my-8 mx-auto"></div>
+                        <div class="space-y-4 bg-gray-50 p-10 rounded-2xl border border-gray-100 shadow-md w-full max-w-3xl">
+                            ${slide.details.map(detail => `<p class="text-xl md:text-2xl font-semibold text-gray-800">${detail}</p>`).join('')}
                         </div>
                     </div>
                 `;
             } else if (slide.type === 'final') {
                  innerContent = `
-                    <div class="animate-fade-in h-full flex flex-col">
+                    <div class="animate-fade-in h-full flex flex-col w-full">
                          <div class="flex-grow overflow-y-auto flex flex-col justify-center">
                             ${slide.content}
                          </div>
@@ -872,11 +895,11 @@
             } else {
                 // Regular Content Slide
                 innerContent = `
-                    <div class="animate-fade-in h-full flex flex-col">
-                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-8 pb-3 border-b-4 border-blue-800 shrink-0 shadow-sm pl-2">
+                    <div class="animate-fade-in h-full flex flex-col w-full">
+                        <h2 class="text-3xl md:text-4xl font-black text-blue-900 mb-10 pb-4 border-b-4 border-blue-800 shrink-0 shadow-sm pl-4 uppercase tracking-tight">
                             ${slide.title}
                         </h2>
-                        <div class="flex-grow overflow-y-auto pr-2">
+                        <div class="flex-grow overflow-y-auto pr-4 h-full">
                             ${slide.content}
                         </div>
                     </div>
@@ -908,32 +931,26 @@
             const printContainer = document.getElementById('print-container');
             printContainer.innerHTML = ''; // Clear previous content
             
-            // Create a wrapper for proper scaling if needed
-            const contentWrapper = document.createElement('div');
-            
             slides.forEach((slide, index) => {
                 const wrapper = document.createElement('div');
                 wrapper.className = 'print-slide';
                 
                 // Add a slide number for reference
                 const slideNumber = document.createElement('div');
-                slideNumber.className = 'absolute bottom-4 right-4 text-gray-400 text-xs';
-                slideNumber.innerText = `Diapositiva ${index + 1}`;
+                slideNumber.className = 'absolute bottom-4 right-4 text-gray-400 text-xs font-mono';
+                slideNumber.innerText = `Página ${index + 1}`;
                 
-                // Create content container to restrain width like in the app
-                const innerContainer = document.createElement('div');
-                innerContainer.className = 'w-full max-w-5xl'; // Maintain max width
-                innerContainer.innerHTML = getSlideHTML(slide);
+                // Content
+                const content = document.createElement('div');
+                content.className = 'w-full h-full flex flex-col';
+                content.innerHTML = getSlideHTML(slide);
                 
-                wrapper.appendChild(innerContainer);
+                wrapper.appendChild(content);
                 wrapper.appendChild(slideNumber);
-                contentWrapper.appendChild(wrapper);
+                printContainer.appendChild(wrapper);
             });
             
-            printContainer.appendChild(contentWrapper);
-            
-            // Give the browser a moment to render the DOM changes and apply Tailwind classes
-            // before triggering the print dialog
+            // Small delay to allow DOM to settle and images/fonts to load in the print container
             setTimeout(() => {
                 window.print();
             }, 500);
